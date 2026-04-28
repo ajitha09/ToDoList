@@ -1,0 +1,62 @@
+<section>
+  <!-- Add Task -->
+  <div class="mt-[80px] ml-[350px]">
+    <label class="font-bold text-2xl">Add New Task</label>
+    <br />
+
+    <input
+      type="text"
+      [(ngModel)]="title"
+      placeholder="Enter task title..."
+      class="border w-[350px] p-2"
+    />
+  </div>
+
+  <!-- Project + Button -->
+  <div class="mt-[-89px] ml-[750px]">
+    <label class="font-bold text-2xl">Project</label>
+    <br />
+
+    <select [(ngModel)]="project" class="border w-[350px] p-2">
+      <option value="">Select Project</option>
+      <option value="Personal">Personal</option>
+      <option value="College">College</option>
+      <option value="Office">Office</option>
+    </select>
+
+    <button (click)="addTask()" class="text-white bg-blue-500 p-2 m-4">Add Task</button>
+  </div>
+</section>
+
+<!-- Task List -->
+<section class="ml-[350px] mr-[200px] mt-6">
+  <h1 class="text-2xl bg-blue-400 h-[40px] p-2">My Tasks</h1>
+
+  <div *ngFor="let task of tasks; let i = index" class="h-[80px] m-3 p-4 border-1">
+    <!-- Checkbox -->
+    <input type="checkbox" [(ngModel)]="task.completed" class="w-[50px] h-[20px]" />
+
+    <!-- Title -->
+    <label [class.line-through]="task.completed">
+      {{ task.title }}
+    </label>
+
+    <!-- Project -->
+    <p class="ml-[55px]">
+      project:<span class="bg-green-300"> {{ task.project }}</span> | Due:
+      <span class="bg-red-400">Today</span>
+    </p>
+
+    <!-- Actions -->
+    <div class="ml-[759px] mt-[-25px]">
+      <!-- Edit -->
+      <i class="fa-solid fa-pen cursor-pointer" (click)="editTask(i)"></i>
+
+      <!-- Delete -->
+      <i
+        class="fa-solid fa-trash text-amber-700 ml-[30px] cursor-pointer"
+        (click)="deleteTask(i)"
+      ></i>
+    </div>
+  </div>
+</section>
